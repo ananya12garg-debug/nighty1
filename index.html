@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Ashutosh • Off the Clock</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1e2436 0%, #0b0e14 100%);
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 2.25rem 1.75rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(12px);
+      animation: fadeIn 1.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Top Status Pill */
+    .header-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding-bottom: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background-color: #fbbf24;
+      border-radius: 50%;
+      margin-right: 6px;
+      box-shadow: 0 0 8px #fbbf24;
+      animation: pulse 3s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* Breathing Orb */
+    .orb-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .orb {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.3) 0%, rgba(251, 191, 36, 0.02) 70%);
+      box-shadow: 0 0 30px rgba(251, 191, 36, 0.15);
+      animation: breathe 6.5s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(0.92); opacity: 0.55; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+
+    /* Main Greeting */
+    .recipient-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #fbbf24;
+      margin-bottom: 0.4rem;
+    }
+
+    h1 {
+      font-weight: 500;
+      font-size: 1.55rem;
+      color: #f8fafc;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .main-note {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: #cbd5e1;
+      font-weight: 300;
+      margin-bottom: 1.75rem;
+    }
+
+    /* Micro Labels Grid */
+    .labels-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .micro-tag {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+    }
+
+    .micro-tag span {
+      display: block;
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #64748b;
+      margin-bottom: 0.2rem;
+    }
+
+    .micro-tag strong {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #e2e8f0;
+    }
+
+    /* Small Quote Box */
+    .quote-box {
+      border-left: 2px solid rgba(251, 191, 36, 0.45);
+      padding-left: 0.9rem;
+      margin-bottom: 1.85rem;
+      text-align: left;
+    }
+
+    .quote-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #94a3b8;
+      margin-bottom: 0.3rem;
+    }
+
+    .quote-text {
+      font-size: 0.86rem;
+      font-style: italic;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    /* Action Button */
+    button {
+      width: 100%;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      color: #fde68a;
+      padding: 0.85rem 1.25rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: rgba(251, 191, 36, 0.2);
+    }
+
+    .signed-off {
+      display: none;
+      text-align: center;
+      padding: 0.85rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      color: #fde68a;
+      font-size: 0.88rem;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .footer-note {
+      margin-top: 1.25rem;
+      text-align: center;
+      font-size: 0.72rem;
+      color: #64748b;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header-meta">
+      <span><i class="status-dot"></i>Private Pass</span>
+      <span>Order No. AY-01</span>
+    </div>
+
+    <div class="orb-wrap">
+      <div class="orb"></div>
+    </div>
+
+    <div class="recipient-label">Exclusively For</div>
+    <h1>Ashutosh Yadav</h1>
+    <p class="main-note">
+      Every contract, call, and decision you carried today can wait until morning. 
+      Right now, your only obligation is to put the phone down and let yourself exhale.
+    </p>
+
+    <div class="labels-grid">
+      <div class="micro-tag">
+        <span>Current Status</span>
+        <strong>Off the Clock</strong>
+      </div>
+      <div class="micro-tag">
+        <span>Billable Hours</span>
+        <strong>0.00 (Closed)</strong>
+      </div>
+      <div class="micro-tag">
+        <span>Jurisdiction</span>
+        <strong>Rest &amp; Quiet</strong>
+      </div>
+      <div class="micro-tag">
+        <span>Reply Required</span>
+        <strong>None Tonight</strong>
+      </div>
+    </div>
+
+    <div class="quote-box">
+      <div class="quote-label">Tonight's Note</div>
+      <div class="quote-text" id="quoteText">"Even the sharpest minds need silence to stay sharp."</div>
+    </div>
+
+    <button id="clockOutBtn" onclick="clockOut()">Accept &amp; Close the Day</button>
+    <div id="signedOffMsg" class="signed-off">
+      Adjourned for the night. Sleep well, Ashutosh. ✨
+    </div>
+
+    <div class="footer-note">Prepared solely for Ashutosh • No action needed</div>
+  </div>
+
+  <script>
+    const quotes = [
+      '"Even the sharpest minds need silence to stay sharp."',
+      '"Nothing in your inbox is more important than your peace tonight."',
+      '"You handled enough for one day. Let the world run without you until morning."',
+      '"Rest is not a pause from progress—it is what makes tomorrow possible."'
+    ];
+
+    // Picks a gentle quote automatically each time he opens the link
+    const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+    document.getElementById('quoteText').innerText = randomQuote;
+
+    function clockOut() {
+      document.getElementById('clockOutBtn').style.display = 'none';
+      document.getElementById('signedOffMsg').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
